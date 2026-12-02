@@ -10,10 +10,6 @@
 #   cancelled: (optional) true if the session does not take place
 - name: Winter 2027
   sessions:
-    - date: 10/02/27
-      title: "TBA (first week of block 3, to be confirmed)"
-      format: ""
-      led_by: ""
     - date: 03/02/27
       title: "The Unreasonable Effectiveness of Mathematics in the Natural Sciences"
       author: "Eugene Wigner"
