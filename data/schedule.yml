@@ -8,47 +8,15 @@
 #   led_by:    who leads the session
 #   notes:     (optional) extra info, shown in a collapsible block
 #   cancelled: (optional) true if the session does not take place
-- name: Winter 2027
-  sessions:
-    - date: 03/02/27
-      title: "The Unreasonable Effectiveness of Mathematics in the Natural Sciences"
-      author: "Eugene Wigner"
-      format: "Read beforehand + discussion"
-      led_by: "Pim (volunteers welcome)"
-      notes: |
-        Together with the reply by Richard Hamming, "The Unreasonable Effectiveness of Mathematics", and possibly another counterpoint (to be selected by Jente).
-    - date: 27/01/27
-      title: "Darkness (Disintegrator podcast, episode 53)"
-      author: "Marek Poliks"
-      link: "https://www.spreaker.com/episode/53-darkness-marek-solo-episode--76561726"
-      format: "Listen beforehand + discussion"
-      led_by: "Jente (volunteers welcome)"
-      notes: |
-        About super-dark software factories; a lecture accompanying a paper.
-    - date: 20/01/27
-      title: "Thoughts on automation and formalization in math research"
-      author: "Akshay Venkatesh"
-      link: "https://pubs.ams.org/BULL/2024-61-02/S0273-0979-2024-01834-5"
-      format: "Read beforehand + discussion"
-      led_by: "Johan"
-    - date: 13/01/27
-      title: "Why Is There Philosophy of Mathematics at All? (part II)"
-      author: "Ian Hacking"
-      format: "Presentation by someone who read the book"
-      led_by: "Jente (volunteers welcome)"
-    - date: 06/01/27
-      title: "Why Is There Philosophy of Mathematics at All? (part I)"
-      author: "Ian Hacking"
-      format: "Presentation by someone who read the book"
-      led_by: "Jente (volunteers welcome)"
 - name: Fall 2026
   sessions:
-    - date: 30/12/26
-      title: "Winter break"
-      cancelled: true
-    - date: 23/12/26
-      title: "Winter break"
-      cancelled: true
+    - date: 09/12/26
+      title: "On Proof and Progress in Mathematics"
+      author: "William Thurston"
+      format: "Read beforehand + discussion"
+      led_by: "Jente"
+      notes: |
+        Possibly together with the paper Thurston responded to (Jaffe & Quinn, "Theoretical mathematics") and replies to Thurston.
     - date: 16/12/26
       title: "Rough Structure and Classification"
       author: "Timothy Gowers"
@@ -57,10 +25,42 @@
       led_by: "Pim"
       notes: |
         In: Visions in Mathematics, GAFA 2000 Special Volume.
-    - date: 09/12/26
-      title: "On Proof and Progress in Mathematics"
-      author: "William Thurston"
+    - date: 23/12/26
+      title: "Winter break"
+      cancelled: true
+    - date: 30/12/26
+      title: "Winter break"
+      cancelled: true
+- name: Winter 2027
+  sessions:
+    - date: 06/01/27
+      title: "Why Is There Philosophy of Mathematics at All? (part I)"
+      author: "Ian Hacking"
+      format: "Presentation by someone who read the book"
+      led_by: "Jente (volunteers welcome)"
+    - date: 13/01/27
+      title: "Why Is There Philosophy of Mathematics at All? (part II)"
+      author: "Ian Hacking"
+      format: "Presentation by someone who read the book"
+      led_by: "Jente (volunteers welcome)"
+    - date: 20/01/27
+      title: "Thoughts on automation and formalization in math research"
+      author: "Akshay Venkatesh"
+      link: "https://pubs.ams.org/BULL/2024-61-02/S0273-0979-2024-01834-5"
       format: "Read beforehand + discussion"
-      led_by: "Jente"
+      led_by: "Johan"
+    - date: 27/01/27
+      title: "Darkness (Disintegrator podcast, episode 53)"
+      author: "Marek Poliks"
+      link: "https://www.spreaker.com/episode/53-darkness-marek-solo-episode--76561726"
+      format: "Listen beforehand + discussion"
+      led_by: "Jente (volunteers welcome)"
       notes: |
-        Possibly together with the paper Thurston responded to (Jaffe & Quinn, "Theoretical mathematics") and replies to Thurston.
+        About super-dark software factories; a lecture accompanying a paper.
+    - date: 03/02/27
+      title: "The Unreasonable Effectiveness of Mathematics in the Natural Sciences"
+      author: "Eugene Wigner"
+      format: "Read beforehand + discussion"
+      led_by: "Pim (volunteers welcome)"
+      notes: |
+        Together with the reply by Richard Hamming, "The Unreasonable Effectiveness of Mathematics", and possibly another counterpoint (to be selected by Jente).

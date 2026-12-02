@@ -20,8 +20,63 @@ discussion leads us.</p>
 	<dd>{{ PLACE }}</dd>
 </dl>
 
+<section id="next-talk" hidden>
+<h2>Next talk</h2>
+<dl id="next-talk-details"></dl>
+</section>
+
+<script>
+(function () {
+  var schedule = {{ schedule | tojson }};
+
+  // Dates are DD/MM/YY; returns a local Date at midnight.
+  function parseDate(s) {
+    var p = String(s).split('/');
+    return new Date(2000 + parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+  }
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var next = null, nextDate = null;
+  schedule.forEach(function (semester) {
+    (semester.sessions || []).forEach(function (s) {
+      if (s.cancelled || !s.date) return;
+      var d = parseDate(s.date);
+      if (isNaN(d) || d < today) return;
+      if (!next || d < nextDate) { next = s; nextDate = d; }
+    });
+  });
+  if (!next) return;
+
+  var dl = document.getElementById('next-talk-details');
+  function row(label, value, href) {
+    if (!value) return;
+    var dt = document.createElement('dt');
+    dt.textContent = label;
+    var dd = document.createElement('dd');
+    if (href) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = value;
+      dd.appendChild(a);
+    } else {
+      dd.textContent = value;
+    }
+    dl.appendChild(dt);
+    dl.appendChild(dd);
+  }
+  row('Date', next.date);
+  row('Material', next.title + (next.author ? ' (' + next.author + ')' : ''), next.link);
+  row('Format', next.format);
+  row('Led by', next.led_by);
+  document.getElementById('next-talk').hidden = false;
+})();
+</script>
+
+<h2>Full schedule</h2>
+
 {% for semester in schedule %}
-<h2>Schedule ({{ semester.name }})</h2>
+<h3>{{ semester.name }}</h3>
 
 <table>
 <tr>
