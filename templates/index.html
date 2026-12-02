@@ -1,0 +1,70 @@
+{% extends "_base.html" %}
+
+{% block title %}Reflections on Mathematics &ndash; Reading Group{% endblock %}
+
+{% block content %}
+
+<h1>Reading Group: Reflections on Mathematics</h1>
+
+<p>In this reading group, we read and discuss some classic essays and some brand new
+material. The core idea is to discuss the <em>why</em> of mathematics in the context of
+current developments. We will use the listed material as a base and see where the
+discussion leads us.</p>
+
+<h2>Time and Place</h2>
+
+<dl>
+	<dt>Time</dt>
+	<dd>{{ TIME }}</dd>
+	<dt>Place</dt>
+	<dd>{{ PLACE }}</dd>
+</dl>
+
+{% for semester in schedule %}
+<h2>Schedule ({{ semester.name }})</h2>
+
+<table>
+<tr>
+<th>Date</th><th>Material</th><th>Format</th><th>Led by</th>
+</tr>
+{% for s in semester.sessions %}
+<tr>
+{% if not s.cancelled %}
+<td>{{ s.date }}</td>
+<td>
+{% set label %}{% if s.link %}<a href="{{ s.link }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.author %} ({{ s.author }}){% endif %}{% endset %}
+{% if s.notes %}
+<details>
+<summary style="cursor: pointer;">{{ label }}</summary>
+<div style="margin-top: 0.5em; padding-left: 1em; white-space: pre-wrap;">{{ s.notes }}</div>
+</details>
+{% else %}
+{{ label }}
+{% endif %}
+</td>
+<td>{{ s.format }}</td>
+<td>{{ s.led_by }}</td>
+{% else %}
+<td>{{ s.date }}</td>
+<td colspan="3"><s>{{ s.title }}</s> (no session)</td>
+{% endif %}
+</tr>
+{% endfor %}
+</table>
+{% endfor %}
+
+<h2>Suggestions</h2>
+
+<p>Read people <strong>who have a wide view</strong>, not necessarily a wide opinion.
+Material proposed so far (to suggest more, open a pull request on
+<a href="{{ GITHUB_URL }}">GitHub</a>):</p>
+
+<ul>
+{% for m in suggestions %}
+<li>
+{% if m.link %}<a href="{{ m.link }}">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %}{% if m.author %} &ndash; {{ m.author }}{% endif %}{% if m.notes %}. <em>{{ m.notes }}</em>{% endif %}
+</li>
+{% endfor %}
+</ul>
+
+{% endblock %}
